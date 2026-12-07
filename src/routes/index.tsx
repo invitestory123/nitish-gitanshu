@@ -10,7 +10,7 @@ import {
 import hero from "@/assets/ganesh-hero.jpg";
 import foil from "@/assets/gold-foil.jpg";
 import chandelierImg from "@/assets/chandelier.png";
-import coupleImg from "@/assets/couple-red.png";
+import coupleImg from "@/assets/couple-nitish-geetanshu.png";
 import floralImg from "@/assets/roses-corner.png";
 
 export const Route = createFileRoute("/")({
@@ -670,8 +670,8 @@ function Invite() {
           <img
             src={coupleImg}
             alt="Nitish and Geetanshu in wine and gold"
-            width={1024}
-            height={1408}
+            width={896}
+            height={1200}
             className="absolute inset-0 h-full w-full object-contain object-bottom"
             style={{ filter: "saturate(.85) drop-shadow(0 20px 40px rgba(0,0,0,.6))" }}
           />
