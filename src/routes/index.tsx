@@ -914,7 +914,7 @@ function Invite() {
                 parentLabel: "Son of",
                 mother: "Smt. Supriya Nagpal",
                 father: "Lt. Sh. Ashwani Kumar Nagpal",
-                grandLabel: "Grandson of",
+                grandLabel: "Grand Son of",
                 grandmother: "Lt. Smt. Nirmal Devi",
                 grandfather: "Lt. Sh. Jugal Kishor Nagpal",
               },
@@ -925,7 +925,7 @@ function Invite() {
                 parentLabel: "Daughter of",
                 mother: "Smt. Chanchal Dhamija",
                 father: "Sh. Sunil Dhamija",
-                grandLabel: "Granddaughter of",
+                grandLabel: "Grand Daughter of",
                 grandmother: "Smt. Dyavanti Dhamija",
                 grandfather: "Lt. Sh. Ram Gopal Dhamija",
               },
@@ -933,9 +933,7 @@ function Invite() {
               c ? (
                 <div key={i} data-reveal>
                   <Frame className="glass px-6 py-10 text-left sm:px-8 sm:py-12">
-                    <p className="smallcaps text-gold/75">
-                      {i === 0 ? "I" : "II"} — {c.r}
-                    </p>
+                    <p className="smallcaps text-gold/75">{c.r}</p>
                     <h4 className="mt-5 font-display text-3xl font-light text-gold-soft sm:text-4xl">
                       {c.n}
                     </h4>
@@ -1040,7 +1038,6 @@ function Invite() {
                   "Sehraa Bandi — 4:00 PM",
                   "Barat Leaving Time — 6:00 PM",
                   "Barat Assemble — 8:00 PM",
-                  "Doli — Taaron Ki Chhaon Mein",
                 ],
                 venue: "Kanak Garden Resort, Grand Trunk Road, Murthal, Haryana",
                 mapUrl: WEDDING_MAPS,
@@ -1132,7 +1129,9 @@ function Invite() {
                 <p className="whitespace-nowrap">&amp; Lt. Sh. Ashwani Kumar Nagpal</p>
               </div>
               <p className="mt-3 text-sm text-gold-soft/90 sm:text-base">
-                502, Tower 8, Unitech Cascades, Sector Pi I, Greater Noida
+                502, Tower 8, Unitech Cascades, Sector Pi I,
+                <br />
+                Greater Noida
               </p>
 
               <span className="mx-auto my-6 block h-[0.5px] w-16 bg-gold/40" />
