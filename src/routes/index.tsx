@@ -170,7 +170,7 @@ function Heading({ kicker, title }: { kicker: string; title: string }) {
       </p>
       <h3
         data-reveal
-        className="mt-4 font-display text-5xl font-light italic foil-text sm:text-6xl"
+        className="mt-4 pb-2 font-display text-5xl leading-[1.2] font-light italic foil-text sm:text-6xl"
       >
         {title}
       </h3>
@@ -385,7 +385,7 @@ function ScratchHeart() {
               14
             </p>
             <p className="font-display text-2xl italic text-gold-soft">January</p>
-            <p className="smallcaps mt-2 !text-[0.6rem] text-gold/70">MMXXVII</p>
+            <p className="smallcaps mt-2 !text-xs !tracking-[0.28em] text-gold/85">2027</p>
           </div>
         </div>
         <canvas
@@ -861,7 +861,7 @@ function Invite() {
           </p>
           <h2
             data-hero-name
-            className={`mt-3 font-display text-5xl font-light italic leading-none foil-text sm:text-8xl ${fading || open ? "hero-gold-sweep" : ""}`}
+            className={`mt-3 pb-1 font-display text-5xl leading-[1.15] font-light italic foil-text sm:text-8xl ${fading || open ? "hero-gold-sweep" : ""}`}
           >
             Nitish <span className="font-script not-italic text-4xl sm:text-7xl">&</span> Geetanshu
           </h2>
@@ -885,9 +885,9 @@ function Invite() {
           </div>
           <p
             data-hero-meta
-            className="mt-5 font-display text-2xl font-light tracking-[0.4em] text-gold-soft sm:text-4xl"
+            className="mt-5 font-display text-2xl font-light tracking-[0.22em] text-gold-soft sm:text-4xl"
           >
-            14 · I · 2027
+            14 Jan 2027
           </p>
           <p data-hero-meta className="smallcaps mt-3 text-gold/70">
             Kanak Garden Resort · Murthal
@@ -1116,7 +1116,7 @@ function Invite() {
           </p>
           <h3
             data-reveal
-            className="mt-5 font-display text-5xl font-light italic leading-tight foil-text sm:text-6xl"
+            className="mt-5 pb-2 font-display text-5xl font-light italic leading-[1.2] foil-text sm:text-6xl"
           >
             Cordially Invited
           </h3>
@@ -1133,16 +1133,6 @@ function Invite() {
               </div>
               <p className="mt-3 text-sm text-gold-soft/90 sm:text-base">
                 502, Tower 8, Unitech Cascades, Sector Pi I, Greater Noida
-              </p>
-              <p className="mt-1.5 text-sm text-gold/95 sm:text-base">
-                Phone:{" "}
-                <a href="tel:+919654177201" className="underline-offset-4 hover:underline">
-                  96541 77201
-                </a>{" "}
-                &amp;{" "}
-                <a href="tel:+918826200060" className="underline-offset-4 hover:underline">
-                  88262 00060
-                </a>
               </p>
 
               <span className="mx-auto my-6 block h-[0.5px] w-16 bg-gold/40" />
