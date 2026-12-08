@@ -170,7 +170,7 @@ function Heading({ kicker, title }: { kicker: string; title: string }) {
       </p>
       <h3
         data-reveal
-        className="mt-4 pb-2 font-display text-5xl leading-[1.2] font-light italic foil-text sm:text-6xl"
+        className="mt-4 pb-3 -mb-2 font-display text-5xl !leading-[1.42] font-light italic foil-text sm:text-6xl"
       >
         {title}
       </h3>
@@ -861,7 +861,7 @@ function Invite() {
           </p>
           <h2
             data-hero-name
-            className={`mt-3 pb-1 font-display text-5xl leading-[1.15] font-light italic foil-text sm:text-8xl ${fading || open ? "hero-gold-sweep" : ""}`}
+            className={`mt-3 pb-2 -mb-1 font-display text-5xl !leading-[1.35] font-light italic foil-text sm:text-8xl ${fading || open ? "hero-gold-sweep" : ""}`}
           >
             Nitish <span className="font-script not-italic text-4xl sm:text-7xl">&</span> Geetanshu
           </h2>
@@ -1116,7 +1116,7 @@ function Invite() {
           </p>
           <h3
             data-reveal
-            className="mt-5 pb-2 font-display text-5xl font-light italic leading-[1.2] foil-text sm:text-6xl"
+            className="mt-5 pb-3 -mb-2 font-display text-5xl font-light italic !leading-[1.42] foil-text sm:text-6xl"
           >
             Cordially Invited
           </h3>
@@ -1188,8 +1188,10 @@ function Invite() {
           >
             Add to calendar
           </a>
-          <p data-reveal className="mt-16 font-script text-4xl text-gold/80">
-            With love, Nitish & Geetanshu
+          <p data-reveal className="mt-16 px-4 pb-2 font-script text-4xl leading-snug text-gold/85">
+            With love,
+            <br />
+            Nitish &amp; Geetanshu
           </p>
         </div>
       </section>
