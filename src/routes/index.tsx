@@ -10,6 +10,9 @@ import {
 import mandapImg from "@/assets/mandap-courtyard.jpg";
 import lastGaneshImg from "@/assets/last-ganesh.jpg";
 import ganeshMotifImg from "@/assets/ganesh-motif.png";
+import introGaneshImg from "@/assets/intro-ganesh.png";
+import curtainLeftImg from "@/assets/curtain-left.webp";
+import curtainRightImg from "@/assets/curtain-right.webp";
 import foil from "@/assets/gold-foil.jpg";
 import chandelierImg from "@/assets/chandelier.png";
 import coupleImg from "@/assets/couple-nitish-geetanshu.png";
@@ -465,8 +468,12 @@ function Invite() {
   const [fading, setFading] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [ripple, setRipple] = useState<{ x: number; y: number; id: number } | null>(null);
-  const openingVideo = useRef<HTMLVideoElement>(null);
+  const curtainLeft = useRef<HTMLDivElement>(null);
+  const curtainRight = useRef<HTMLDivElement>(null);
+  const introStage = useRef<HTMLDivElement>(null);
+  const openingChime = useRef<HTMLAudioElement>(null);
   const openingMusic = useRef<HTMLAudioElement>(null);
+  const openingTimers = useRef<number[]>([]);
 
   useEffect(() => {
     let ctx: { revert: () => void } | null = null;
@@ -542,6 +549,8 @@ function Invite() {
     return () => {
       cancelled = true;
       ctx?.revert();
+      openingTimers.current.forEach((id) => window.clearTimeout(id));
+      openingTimers.current = [];
     };
   }, []);
 
@@ -552,22 +561,66 @@ function Invite() {
 
   const playOpening = async () => {
     if (open || busy) return;
-    const video = openingVideo.current;
-    if (!video) return;
-    const music = openingMusic.current;
     setBusy(true);
     setFading(false);
-    video.currentTime = 0;
+
+    const chime = openingChime.current;
+    if (chime) {
+      chime.currentTime = 0;
+      void chime.play().catch(() => {});
+    }
+    const music = openingMusic.current;
     if (music) {
       music.currentTime = 0;
       void music.play().catch(() => setMusicPlaying(false));
     }
-    try {
-      await video.play();
-    } catch {
-      music?.pause();
-      setBusy(false);
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setFading(true);
+      openingTimers.current.push(
+        window.setTimeout(() => {
+          setOpen(true);
+          setBusy(false);
+        }, 650),
+      );
+      return;
     }
+
+    const { gsap } = await import("gsap");
+    if (curtainLeft.current) {
+      gsap.to(curtainLeft.current, {
+        xPercent: -104,
+        scaleX: 0.78,
+        transformOrigin: "left center",
+        duration: 2.35,
+        ease: "power2.inOut",
+      });
+    }
+    if (curtainRight.current) {
+      gsap.to(curtainRight.current, {
+        xPercent: 104,
+        scaleX: 0.78,
+        transformOrigin: "right center",
+        duration: 2.35,
+        ease: "power2.inOut",
+      });
+    }
+    if (introStage.current) {
+      gsap.fromTo(
+        introStage.current,
+        { scale: 0.9, opacity: 0.35 },
+        { scale: 1.02, opacity: 1, duration: 2.1, ease: "power2.out" },
+      );
+    }
+
+    openingTimers.current.push(window.setTimeout(() => setFading(true), 3700));
+    openingTimers.current.push(
+      window.setTimeout(() => {
+        setOpen(true);
+        setBusy(false);
+      }, 4700),
+    );
   };
 
   const toggleMusic = async () => {
@@ -580,20 +633,10 @@ function Invite() {
     }
   };
 
-  const updateOpening = () => {
-    const video = openingVideo.current;
-    if (!video || !Number.isFinite(video.duration)) return;
-    if (video.duration - video.currentTime <= 1.05) setFading(true);
-  };
-
-  const finishOpening = () => {
-    setOpen(true);
-    setBusy(false);
-  };
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Flecks />
+      <audio ref={openingChime} src="/media/curtain-chime.mp3" preload="auto" />
       <audio
         ref={openingMusic}
         src="/media/mangal-rang.mp3"
@@ -627,28 +670,145 @@ function Invite() {
       <div
         className={`fixed inset-0 z-50 overflow-hidden bg-[#1b0308] transition-opacity duration-1000 ease-out ${fading || open ? "opacity-0" : "opacity-100"} ${open ? "invisible pointer-events-none" : ""}`}
       >
-        <img
-          src="/media/curtain-opening-poster.webp"
-          alt="Closed burgundy velvet curtains with a Tap to Reveal invitation"
-          className="absolute inset-0 h-full w-full object-contain"
-        />
-        <video
-          ref={openingVideo}
-          src="/media/curtain-opening-h3-max.mp4"
-          poster="/media/curtain-opening-poster.webp"
-          preload="auto"
-          playsInline
-          muted
-          aria-hidden
-          onTimeUpdate={updateOpening}
-          onEnded={finishOpening}
-          className="absolute inset-0 h-full w-full object-contain"
-        />
+        {/* Full-bleed animated Ganesh Ji stage revealed behind curtains */}
+        <div ref={introStage} className="absolute inset-0 grid place-items-center overflow-hidden">
+          <img
+            src={mandapImg}
+            alt=""
+            aria-hidden
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-[2px]"
+            style={{ filter: "saturate(.7) brightness(.45) sepia(.2)" }}
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(122,42,24,0.38),rgba(27,3,8,0.92)_72%)]" />
+          <div className="intro-aura-pulse pointer-events-none absolute h-[78vmin] w-[78vmin] max-h-[34rem] max-w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(235,192,108,0.34),rgba(212,175,100,0.08)_55%,transparent_72%)]" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 200 200"
+            aria-hidden
+            className="intro-chakra-spin pointer-events-none absolute h-[86vmin] w-[86vmin] max-h-[38rem] max-w-[38rem] text-gold/35"
+          >
+            <circle
+              cx="100"
+              cy="100"
+              r="92"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.6"
+              strokeDasharray="2 4"
+            />
+            <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" strokeWidth="0.45" />
+            {Array.from({ length: 24 }, (_, k) => (
+              <line
+                key={k}
+                x1="100"
+                y1="14"
+                x2="100"
+                y2="24"
+                stroke="currentColor"
+                strokeWidth="0.7"
+                transform={`rotate(${k * 15} 100 100)`}
+              />
+            ))}
+          </svg>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 200 200"
+            aria-hidden
+            className="intro-chakra-reverse pointer-events-none absolute h-[66vmin] w-[66vmin] max-h-[30rem] max-w-[30rem] text-gold/30"
+          >
+            <circle
+              cx="100"
+              cy="100"
+              r="88"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.55"
+              strokeDasharray="1 5"
+            />
+            {Array.from({ length: 16 }, (_, k) => (
+              <polygon
+                key={k}
+                points="100,8 103,18 97,18"
+                fill="currentColor"
+                opacity="0.5"
+                transform={`rotate(${k * 22.5} 100 100)`}
+              />
+            ))}
+          </svg>
+
+          <div className="relative z-10 flex flex-col items-center px-6 text-center">
+            <div className="intro-ganesh-sway relative">
+              <img
+                src={introGaneshImg}
+                alt="Lord Ganesha blessing"
+                width={425}
+                height={552}
+                className="block h-auto w-[62vw] max-w-[20rem] sm:w-[44vh] sm:max-w-[24rem]"
+              />
+              <span
+                aria-hidden
+                className="intro-sheen pointer-events-none absolute inset-0"
+                style={{
+                  maskImage: `url(${introGaneshImg})`,
+                  WebkitMaskImage: `url(${introGaneshImg})`,
+                  maskSize: "contain",
+                  WebkitMaskSize: "contain",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskPosition: "center",
+                  WebkitMaskPosition: "center",
+                }}
+              />
+            </div>
+            <p className="smallcaps mt-4 text-gold/90">Om Sri Ganeshaya Namah</p>
+          </div>
+        </div>
+
+        {/* Full-bleed parting velvet curtains (zero blank spaces on any viewport) */}
+        <div
+          ref={curtainLeft}
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden"
+        >
+          <img
+            src={curtainLeftImg}
+            alt=""
+            aria-hidden
+            className="h-full w-full object-cover object-right"
+          />
+          <span
+            aria-hidden
+            className="absolute inset-y-0 right-0 w-[2px] bg-gradient-to-b from-gold/20 via-gold/75 to-gold/20 shadow-[0_0_18px_rgba(218,175,92,0.65)]"
+          />
+        </div>
+        <div
+          ref={curtainRight}
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden"
+        >
+          <img
+            src={curtainRightImg}
+            alt=""
+            aria-hidden
+            className="h-full w-full object-cover object-left"
+          />
+          <span
+            aria-hidden
+            className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-gold/20 via-gold/75 to-gold/20 shadow-[0_0_18px_rgba(218,175,92,0.65)]"
+          />
+        </div>
+
+        {!busy && !open && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-[14%] z-20 text-center">
+            <span className="font-display text-2xl tracking-[0.14em] text-gold-soft/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-3xl">
+              Tap to Reveal
+            </span>
+          </div>
+        )}
+
         {ripple && (
           <span
             key={ripple.id}
             aria-hidden
-            className="opening-ripple"
+            className="opening-ripple z-30"
             style={{ left: ripple.x, top: ripple.y }}
           />
         )}
@@ -658,7 +818,7 @@ function Invite() {
             onPointerDown={markOpeningTap}
             onClick={playOpening}
             aria-label="Reveal the wedding invitation"
-            className="absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
+            className="absolute inset-0 z-30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold"
           />
         )}
       </div>

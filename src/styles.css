@@ -463,6 +463,78 @@
   animation: ganesh-ring-spin 42s linear infinite;
 }
 
+.intro-chakra-spin {
+  animation: ganesh-ring-spin 36s linear infinite;
+}
+
+.intro-chakra-reverse {
+  animation: ganesh-ring-spin-rev 52s linear infinite;
+}
+
+.intro-ganesh-sway {
+  animation: intro-ganesh-sway 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 38px color-mix(in oklab, var(--gold) 45%, transparent))
+    drop-shadow(0 18px 32px rgba(0, 0, 0, 0.7));
+}
+
+.intro-aura-pulse {
+  animation: intro-aura-pulse 3.6s ease-in-out infinite;
+}
+
+.intro-sheen {
+  background-image: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in oklab, var(--gold-soft) 45%, transparent) 48%,
+    transparent 61%
+  );
+  background-size: 240% 100%;
+  background-position: 160% 0;
+  mix-blend-mode: screen;
+  animation: intro-sheen-sweep 3.2s ease-in-out infinite;
+}
+
+@keyframes ganesh-ring-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes intro-ganesh-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg) scale(1.035);
+  }
+}
+
+@keyframes intro-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes intro-sheen-sweep {
+  0% {
+    background-position: 160% 0;
+  }
+  58%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
 @keyframes ganesh-float {
   0%,
   100% {
@@ -672,6 +744,11 @@
   .count-roll,
   .ganesh-float,
   .ganesh-ring,
+  .intro-chakra-spin,
+  .intro-chakra-reverse,
+  .intro-ganesh-sway,
+  .intro-aura-pulse,
+  .intro-sheen,
   .scratch-complete .scratch-halo,
   .scratch-fragment {
     animation: none !important;
