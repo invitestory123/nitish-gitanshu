@@ -1140,8 +1140,8 @@ function Invite() {
               <div className="mt-3 space-y-1.5 text-sm text-gold-soft/95 sm:text-base">
                 <p>
                   Smt. Supriya Nagpal :{" "}
-                  <a href="tel:+919891659177" className="text-gold hover:underline">
-                    98916 59177
+                  <a href="tel:+919891659366" className="text-gold hover:underline">
+                    98916 59366
                   </a>
                 </p>
                 <p>
