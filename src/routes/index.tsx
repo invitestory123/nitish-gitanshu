@@ -471,7 +471,6 @@ function Invite() {
   const curtainLeft = useRef<HTMLDivElement>(null);
   const curtainRight = useRef<HTMLDivElement>(null);
   const introStage = useRef<HTMLDivElement>(null);
-  const openingChime = useRef<HTMLAudioElement>(null);
   const openingMusic = useRef<HTMLAudioElement>(null);
   const openingTimers = useRef<number[]>([]);
 
@@ -574,11 +573,6 @@ function Invite() {
     setBusy(true);
     setFading(false);
 
-    const chime = openingChime.current;
-    if (chime) {
-      chime.currentTime = 0;
-      void chime.play().catch(() => {});
-    }
     const music = openingMusic.current;
     if (music) {
       music.currentTime = 0;
@@ -646,7 +640,6 @@ function Invite() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Flecks />
-      <audio ref={openingChime} src="/media/curtain-chime.mp3" preload="auto" />
       <audio
         ref={openingMusic}
         src="/media/mangal-rang.mp3"
@@ -946,7 +939,7 @@ function Invite() {
                     <h4 className="mt-5 font-display text-3xl font-light text-gold-soft sm:text-4xl">
                       {c.n}
                     </h4>
-                    <div className="mt-4 space-y-0.5 font-display text-base italic leading-snug text-gold/95 sm:text-lg">
+                    <div className="mt-4 space-y-0.5 font-display text-lg italic leading-snug text-gold/95 sm:text-xl">
                       <p className="smallcaps mb-1.5 !text-xs !tracking-[0.22em] not-italic text-gold/80">
                         {c.parentLabel}
                       </p>
@@ -954,8 +947,8 @@ function Invite() {
                       <p className="whitespace-nowrap">&amp; {c.father}</p>
                     </div>
                     <span className="mt-6 block h-[0.5px] w-10 bg-gold/60" />
-                    <div className="mt-5 space-y-0.5 text-sm leading-relaxed text-gold-soft/90 sm:text-[0.95rem]">
-                      <p className="smallcaps mb-1.5 !text-xs !tracking-[0.22em] text-gold/80">
+                    <div className="mt-5 space-y-0.5 font-display text-base italic leading-snug text-gold-soft/90 sm:text-lg">
+                      <p className="smallcaps mb-1.5 !text-xs !tracking-[0.22em] not-italic text-gold/80">
                         {c.grandLabel}
                       </p>
                       <p className="whitespace-nowrap">{c.grandmother}</p>
@@ -1157,21 +1150,15 @@ function Invite() {
               <p className="smallcaps !text-xs !tracking-[0.25em] text-gold/90">R.S.V.P.</p>
               <div className="mt-3 space-y-1.5 text-sm text-gold-soft/95 sm:text-base">
                 <p>
-                  Smt. Supriya Nagpal —{" "}
+                  Smt. Supriya Nagpal :{" "}
                   <a href="tel:+919891659177" className="text-gold hover:underline">
                     9891659177
                   </a>
                 </p>
                 <p>
-                  Sh. Mohit Chauhan —{" "}
+                  Sh. Mohit Chauhan :{" "}
                   <a href="tel:+918826200060" className="text-gold hover:underline">
                     88262 00060
-                  </a>
-                </p>
-                <p>
-                  Mr. Nitish Nagpal —{" "}
-                  <a href="tel:+919654177201" className="text-gold hover:underline">
-                    9654177201
                   </a>
                 </p>
               </div>
