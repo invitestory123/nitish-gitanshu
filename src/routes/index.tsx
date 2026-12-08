@@ -596,7 +596,7 @@ function Invite() {
       <Flecks />
       <audio
         ref={openingMusic}
-        src="/media/kaafi-hai-na-40s.mp3"
+        src="/media/mangal-rang.mp3"
         preload="auto"
         loop
         onPlay={() => setMusicPlaying(true)}
