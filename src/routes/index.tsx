@@ -211,7 +211,7 @@ function Countdown() {
               </span>
             </span>
             <span className="mt-3 h-[0.5px] w-6 bg-gold/60" />
-            <span className="smallcaps mt-3 !text-[0.58rem] !tracking-[0.32em] text-gold/80 sm:!text-[0.68rem]">
+            <span className="smallcaps mt-3 !text-[0.7rem] !tracking-[0.24em] text-gold/90 sm:!text-xs">
               {l}
             </span>
           </div>
@@ -478,6 +478,7 @@ function Invite() {
   useEffect(() => {
     let ctx: { revert: () => void } | null = null;
     let cancelled = false;
+    let onLoad: (() => void) | null = null;
     (async () => {
       const { gsap } = await import("gsap");
       const { ScrollTrigger } = await import("gsap/ScrollTrigger");
@@ -493,12 +494,11 @@ function Invite() {
         });
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
           gsap.from(el, {
-            y: 30,
+            y: 20,
             opacity: 0,
-            filter: "blur(4px)",
-            duration: 1.3,
+            duration: 0.85,
             ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            scrollTrigger: { trigger: el, start: "top 95%", once: true },
           });
         });
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
@@ -545,14 +545,24 @@ function Invite() {
         });
       });
       ScrollTrigger.refresh();
+      onLoad = () => ScrollTrigger.refresh();
+      window.addEventListener("load", onLoad);
     })();
     return () => {
       cancelled = true;
+      if (onLoad) window.removeEventListener("load", onLoad);
       ctx?.revert();
       openingTimers.current.forEach((id) => window.clearTimeout(id));
       openingTimers.current = [];
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    void import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+      ScrollTrigger.refresh();
+    });
+  }, [open]);
 
   const markOpeningTap = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -936,16 +946,16 @@ function Invite() {
                     <h4 className="mt-5 font-display text-3xl font-light text-gold-soft sm:text-4xl">
                       {c.n}
                     </h4>
-                    <div className="mt-4 space-y-0.5 font-display text-[0.95rem] italic leading-snug text-gold/85 sm:text-base">
-                      <p className="smallcaps mb-1.5 !text-[0.55rem] not-italic text-gold/65">
+                    <div className="mt-4 space-y-0.5 font-display text-base italic leading-snug text-gold/95 sm:text-lg">
+                      <p className="smallcaps mb-1.5 !text-xs !tracking-[0.22em] not-italic text-gold/80">
                         {c.parentLabel}
                       </p>
                       <p className="whitespace-nowrap">{c.mother}</p>
                       <p className="whitespace-nowrap">&amp; {c.father}</p>
                     </div>
                     <span className="mt-6 block h-[0.5px] w-10 bg-gold/60" />
-                    <div className="mt-5 space-y-0.5 text-[0.8rem] leading-relaxed text-gold-soft/75 sm:text-sm">
-                      <p className="smallcaps mb-1.5 !text-[0.55rem] text-gold/65">
+                    <div className="mt-5 space-y-0.5 text-sm leading-relaxed text-gold-soft/90 sm:text-[0.95rem]">
+                      <p className="smallcaps mb-1.5 !text-xs !tracking-[0.22em] text-gold/80">
                         {c.grandLabel}
                       </p>
                       <p className="whitespace-nowrap">{c.grandmother}</p>
@@ -1013,14 +1023,14 @@ function Invite() {
           flip="scaleX(-1)"
           className="absolute right-0 top-0 h-36 w-36 opacity-80 sm:h-52 sm:w-52"
         />
-        <div className="relative mx-auto max-w-xl">
+        <div className="relative mx-auto max-w-2xl">
           <Heading kicker="The Programme" title="Wedding Events" />
           <div className="mt-14 space-y-6">
             {[
               {
                 n: "I",
                 t: "Ring Ceremony",
-                d: "Tuesday, 12 January 2027 · 6:00 PM Onwards",
+                d: "Tue, 12 Jan 2027 · 6:00 PM Onwards",
                 timings: [
                   "Engagement — 6:00 PM",
                   "Cocktail / Sangeet — 7:00 PM",
@@ -1032,7 +1042,7 @@ function Invite() {
               {
                 n: "II",
                 t: "Wedding",
-                d: "Thursday, 14 January 2027 · 8:00 PM Onwards",
+                d: "Thu, 14 Jan 2027 · 8:00 PM Onwards",
                 timings: [
                   "Sehraa Bandi — 4:00 PM",
                   "Barat Leaving Time — 6:00 PM",
@@ -1045,33 +1055,35 @@ function Invite() {
             ].map((e) => (
               <div key={e.t} data-reveal>
                 <Frame className="glass flex flex-col gap-5 px-6 py-8 text-left sm:px-8">
-                  <div className="flex items-start gap-6">
-                    <span className="w-12 shrink-0 border-r-[0.5px] border-gold/40 pr-4 text-center font-display text-2xl font-light italic text-gold">
+                  <div className="flex items-start gap-5 sm:gap-6">
+                    <span className="w-10 shrink-0 border-r-[0.5px] border-gold/40 pr-3 text-center font-display text-2xl font-light italic text-gold sm:w-12 sm:pr-4">
                       {e.n}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="font-display text-3xl font-light italic text-gold-soft">
-                        {e.t}
-                      </p>
-                      <p className="smallcaps mt-2 !text-[0.6rem] !tracking-[0.26em] text-gold/85">
-                        {e.d}
-                      </p>
-                      <ul className="mt-3 space-y-1 text-sm text-gold-soft/80">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <p className="font-display text-3xl font-light italic text-gold-soft">
+                          {e.t}
+                        </p>
+                        <p className="font-display text-base font-medium tracking-wide text-gold sm:text-lg">
+                          {e.d}
+                        </p>
+                      </div>
+                      <ul className="mt-3 space-y-1.5 text-sm text-gold-soft/95 sm:text-base">
                         {e.timings.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
-                      <p className="mt-4 font-display text-base italic text-gold/85">{e.venue}</p>
+                      <p className="mt-4 font-display text-lg italic text-gold">{e.venue}</p>
                       <a
                         href={e.mapUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="premium-link smallcaps mt-3 inline-flex items-center gap-2 !text-[0.62rem] text-gold transition-colors hover:text-gold-soft"
+                        className="premium-link mt-3 inline-flex items-center gap-2 font-display text-xs font-medium uppercase tracking-[0.2em] text-gold-soft transition-colors hover:text-gold"
                       >
                         View Venue on Maps{" "}
                         <span
                           aria-hidden
-                          className="font-display text-sm normal-case tracking-normal"
+                          className="font-display text-base normal-case tracking-normal"
                         >
                           →
                         </span>
@@ -1121,15 +1133,15 @@ function Invite() {
 
           <div data-reveal className="mt-10 w-full">
             <Frame className="glass px-6 py-8 text-center sm:px-10">
-              <p className="smallcaps !text-[0.6rem] text-gold/80">Invitation From</p>
+              <p className="smallcaps !text-xs !tracking-[0.25em] text-gold/90">Invitation From</p>
               <div className="mt-2 space-y-0.5 font-display text-xl italic text-gold-soft">
                 <p className="whitespace-nowrap">Smt. Supriya Nagpal</p>
                 <p className="whitespace-nowrap">&amp; Lt. Sh. Ashwani Kumar Nagpal</p>
               </div>
-              <p className="mt-3 text-sm text-gold-soft/75">
+              <p className="mt-3 text-sm text-gold-soft/90 sm:text-base">
                 502, Tower 8, Unitech Cascades, Sector Pi I, Greater Noida
               </p>
-              <p className="mt-1 text-sm text-gold/80">
+              <p className="mt-1.5 text-sm text-gold/95 sm:text-base">
                 Phone:{" "}
                 <a href="tel:+919654177201" className="underline-offset-4 hover:underline">
                   96541 77201
@@ -1142,8 +1154,8 @@ function Invite() {
 
               <span className="mx-auto my-6 block h-[0.5px] w-16 bg-gold/40" />
 
-              <p className="smallcaps !text-[0.6rem] text-gold/80">R.S.V.P.</p>
-              <div className="mt-3 space-y-1.5 text-sm text-gold-soft/85">
+              <p className="smallcaps !text-xs !tracking-[0.25em] text-gold/90">R.S.V.P.</p>
+              <div className="mt-3 space-y-1.5 text-sm text-gold-soft/95 sm:text-base">
                 <p>
                   Smt. Supriya Nagpal —{" "}
                   <a href="tel:+919891659177" className="text-gold hover:underline">
