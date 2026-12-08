@@ -741,8 +741,8 @@ function Invite() {
               <img
                 src={introGaneshImg}
                 alt="Lord Ganesha blessing"
-                width={425}
-                height={552}
+                width={651}
+                height={900}
                 className="block h-auto w-[62vw] max-w-[20rem] sm:w-[44vh] sm:max-w-[24rem]"
               />
               <span
