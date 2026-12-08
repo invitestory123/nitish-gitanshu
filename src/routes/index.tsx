@@ -9,6 +9,7 @@ import {
 } from "react";
 import mandapImg from "@/assets/mandap-courtyard.jpg";
 import receptionImg from "@/assets/reception-venue.jpg";
+import ganeshMotifImg from "@/assets/ganesh-motif.png";
 import foil from "@/assets/gold-foil.jpg";
 import chandelierImg from "@/assets/chandelier.png";
 import coupleImg from "@/assets/couple-nitish-geetanshu.png";
@@ -85,175 +86,35 @@ function Chandelier({ className = "" }: { className?: string }) {
 /** Simple animated gold-foil Lord Ganesha emblem. */
 function GaneshEmblem({ className = "" }: { className?: string }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 240 250"
-      aria-hidden
-      className={`ganesh-float pointer-events-none select-none ${className}`}
+    <div
+      className={`ganesh-float pointer-events-none relative inline-grid place-items-center select-none ${className}`}
     >
-      <defs>
-        <linearGradient id="ganesh-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#faeccd" />
-          <stop offset="48%" stopColor="#d8b266" />
-          <stop offset="100%" stopColor="#9e7634" />
-        </linearGradient>
-      </defs>
-      <circle
-        cx="120"
-        cy="124"
-        r="90"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.1"
-        strokeDasharray="3 5"
-        opacity="0.55"
-        className="ganesh-ring"
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 100 100"
+        aria-hidden
+        className="ganesh-ring absolute inset-0 h-full w-full opacity-50"
+      >
+        <circle
+          cx="50"
+          cy="50"
+          r="46"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.6"
+          strokeDasharray="1.8 2.8"
+          className="text-gold"
+        />
+      </svg>
+      <img
+        src={ganeshMotifImg}
+        alt=""
+        aria-hidden
+        width={260}
+        height={346}
+        className="relative h-[74%] w-[74%] object-contain"
       />
-      <circle
-        cx="120"
-        cy="124"
-        r="80"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="0.7"
-        opacity="0.35"
-      />
-      <path d="M120 34 L124.5 45 L115.5 45 Z" fill="url(#ganesh-gold)" />
-      <circle cx="120" cy="29.5" r="2.8" fill="url(#ganesh-gold)" />
-      <path
-        d="M103 57 Q120 43 137 57"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M95 68 Q120 53 145 68"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M88 80 Q120 65 152 80"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M114.5 82 L114.5 91 Q120 96 125.5 91 L125.5 82"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-      />
-      <circle cx="120" cy="87" r="1.9" fill="url(#ganesh-gold)" />
-      <path
-        d="M88 86 C64 82, 52 106, 58 130 C63 147, 80 149, 90 137"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M83 96 C69 96, 63 112, 68 126 C72 136, 80 137, 87 129"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        opacity="0.7"
-      />
-      <path
-        d="M152 86 C176 82, 188 106, 182 130 C177 147, 160 149, 150 137"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M157 96 C171 96, 177 112, 172 126 C168 136, 160 137, 153 129"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        opacity="0.7"
-      />
-      <path
-        d="M97 99 Q105 94 112 99"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-      />
-      <path
-        d="M128 99 Q135 94 143 99"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-      />
-      <path d="M99 106 Q105 103 111 106 Q105 109 99 106 Z" fill="url(#ganesh-gold)" />
-      <path d="M129 106 Q135 103 141 106 Q135 109 129 106 Z" fill="url(#ganesh-gold)" />
-      <path
-        d="M92 104 C89 116, 92 126, 99 132"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M148 104 C151 116, 148 126, 141 132"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M101 134 Q91 140 94 147"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M139 134 Q146 138 144 143"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M111 112 C110 132, 114 155, 104 169 C95 181, 79 177, 80 165 C81 157, 90 157, 91 164"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M129 112 C131 136, 127 165, 112 180 C98 193, 72 189, 69 170"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <path
-        d="M88 193 Q120 185 152 193"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <path
-        d="M102 200 Q120 194 138 200"
-        fill="none"
-        stroke="url(#ganesh-gold)"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity="0.7"
-      />
-    </svg>
+    </div>
   );
 }
 
@@ -830,7 +691,7 @@ function Invite() {
         />
         <div className="relative z-10 shrink-0 px-6 pt-20 sm:pt-24">
           <div data-hero-kicker className="mb-1.5 flex justify-center">
-            <GaneshEmblem className="h-14 w-14 sm:h-16 sm:w-16" />
+            <GaneshEmblem className="h-16 w-16 sm:h-20 sm:w-20" />
           </div>
           <p data-hero-kicker className="smallcaps text-gold/85">
             Om Sri Ganeshaya Namah
