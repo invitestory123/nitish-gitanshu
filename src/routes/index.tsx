@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import mandapImg from "@/assets/mandap-courtyard.jpg";
-import receptionImg from "@/assets/reception-venue.jpg";
+import lastGaneshImg from "@/assets/last-ganesh.jpg";
 import ganeshMotifImg from "@/assets/ganesh-motif.png";
 import foil from "@/assets/gold-foil.jpg";
 import chandelierImg from "@/assets/chandelier.png";
@@ -928,15 +928,15 @@ function Invite() {
       {/* ---------- RSVP & Family Details ---------- */}
       <section className="grain relative overflow-hidden text-center">
         <img
-          src={receptionImg}
+          src={lastGaneshImg}
           alt=""
           aria-hidden
           width={1536}
           height={1024}
           loading="lazy"
           data-parallax="8"
-          className="absolute inset-0 h-full w-full scale-110 object-cover"
-          style={{ filter: "saturate(.7) brightness(.45) sepia(.18)" }}
+          className="absolute inset-0 h-full w-full scale-105 object-cover object-left"
+          style={{ filter: "saturate(.85) brightness(.65)" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-background/80" />
         <div className="absolute inset-0 vignette" />
