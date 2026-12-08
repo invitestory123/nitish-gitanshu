@@ -7,7 +7,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import hero from "@/assets/ganesh-hero.jpg";
+import mandapImg from "@/assets/mandap-courtyard.jpg";
+import receptionImg from "@/assets/reception-venue.jpg";
 import foil from "@/assets/gold-foil.jpg";
 import chandelierImg from "@/assets/chandelier.png";
 import coupleImg from "@/assets/couple-nitish-geetanshu.png";
@@ -78,6 +79,181 @@ function Chandelier({ className = "" }: { className?: string }) {
           "sepia(.25) saturate(.8) drop-shadow(0 0 28px color-mix(in oklab, var(--gold) 45%, transparent))",
       }}
     />
+  );
+}
+
+/** Simple animated gold-foil Lord Ganesha emblem. */
+function GaneshEmblem({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 240 250"
+      aria-hidden
+      className={`ganesh-float pointer-events-none select-none ${className}`}
+    >
+      <defs>
+        <linearGradient id="ganesh-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#faeccd" />
+          <stop offset="48%" stopColor="#d8b266" />
+          <stop offset="100%" stopColor="#9e7634" />
+        </linearGradient>
+      </defs>
+      <circle
+        cx="120"
+        cy="124"
+        r="90"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.1"
+        strokeDasharray="3 5"
+        opacity="0.55"
+        className="ganesh-ring"
+      />
+      <circle
+        cx="120"
+        cy="124"
+        r="80"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="0.7"
+        opacity="0.35"
+      />
+      <path d="M120 34 L124.5 45 L115.5 45 Z" fill="url(#ganesh-gold)" />
+      <circle cx="120" cy="29.5" r="2.8" fill="url(#ganesh-gold)" />
+      <path
+        d="M103 57 Q120 43 137 57"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M95 68 Q120 53 145 68"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M88 80 Q120 65 152 80"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M114.5 82 L114.5 91 Q120 96 125.5 91 L125.5 82"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <circle cx="120" cy="87" r="1.9" fill="url(#ganesh-gold)" />
+      <path
+        d="M88 86 C64 82, 52 106, 58 130 C63 147, 80 149, 90 137"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M83 96 C69 96, 63 112, 68 126 C72 136, 80 137, 87 129"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <path
+        d="M152 86 C176 82, 188 106, 182 130 C177 147, 160 149, 150 137"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M157 96 C171 96, 177 112, 172 126 C168 136, 160 137, 153 129"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <path
+        d="M97 99 Q105 94 112 99"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M128 99 Q135 94 143 99"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <path d="M99 106 Q105 103 111 106 Q105 109 99 106 Z" fill="url(#ganesh-gold)" />
+      <path d="M129 106 Q135 103 141 106 Q135 109 129 106 Z" fill="url(#ganesh-gold)" />
+      <path
+        d="M92 104 C89 116, 92 126, 99 132"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M148 104 C151 116, 148 126, 141 132"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M101 134 Q91 140 94 147"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M139 134 Q146 138 144 143"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M111 112 C110 132, 114 155, 104 169 C95 181, 79 177, 80 165 C81 157, 90 157, 91 164"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M129 112 C131 136, 127 165, 112 180 C98 193, 72 189, 69 170"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M88 193 Q120 185 152 193"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <path
+        d="M102 200 Q120 194 138 200"
+        fill="none"
+        stroke="url(#ganesh-gold)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </svg>
   );
 }
 
@@ -629,15 +805,15 @@ function Invite() {
       {/* ---------- Hero ---------- */}
       <section className="grain relative flex h-dvh min-h-[34rem] flex-col items-center overflow-hidden text-center">
         <img
-          src={hero}
-          alt="Om Sri Ganeshaya Namah"
+          src={mandapImg}
+          alt="Royal Indian wedding mandap courtyard at twilight"
           width={1536}
           height={1024}
           data-parallax="8"
           className="absolute inset-0 h-full w-full scale-110 object-cover"
-          style={{ filter: "saturate(.7) brightness(.62) sepia(.15)" }}
+          style={{ filter: "saturate(.65) brightness(.42) sepia(.18)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/20 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/25 to-background" />
         <div className="absolute inset-0 vignette" />
         <div
           data-hero-bloom
@@ -652,17 +828,20 @@ function Invite() {
           flip="scale(-1,-1)"
           className="absolute bottom-0 right-0 z-20 h-36 w-36 sm:h-56 sm:w-56"
         />
-        <div className="relative z-10 shrink-0 px-6 pt-28 sm:pt-32">
+        <div className="relative z-10 shrink-0 px-6 pt-20 sm:pt-24">
+          <div data-hero-kicker className="mb-1.5 flex justify-center">
+            <GaneshEmblem className="h-14 w-14 sm:h-16 sm:w-16" />
+          </div>
           <p data-hero-kicker className="smallcaps text-gold/85">
             Om Sri Ganeshaya Namah
           </p>
           <h2
             data-hero-name
-            className={`mt-4 font-display text-5xl font-light italic leading-none foil-text sm:text-8xl ${fading || open ? "hero-gold-sweep" : ""}`}
+            className={`mt-3 font-display text-5xl font-light italic leading-none foil-text sm:text-8xl ${fading || open ? "hero-gold-sweep" : ""}`}
           >
             Nitish <span className="font-script not-italic text-4xl sm:text-7xl">&</span> Geetanshu
           </h2>
-          <p data-hero-kicker className="mt-4 font-display text-lg italic text-gold-soft/85">
+          <p data-hero-kicker className="mt-3 font-display text-lg italic text-gold-soft/85">
             request the pleasure of your company
           </p>
         </div>
@@ -708,27 +887,49 @@ function Invite() {
               {
                 r: "The Groom",
                 n: "Nitish Nagpal",
-                p: "Son of Smt. Supriya Nagpal & Lt. Sh. Ashwani Kumar Nagpal",
-                g: "Grandson of Lt. Smt. Nirmal Devi & Lt. Sh. Jugal Kishor Nagpal",
+                parentLabel: "Son of",
+                mother: "Smt. Supriya Nagpal",
+                father: "Lt. Sh. Ashwani Kumar Nagpal",
+                grandLabel: "Grandson of",
+                grandmother: "Lt. Smt. Nirmal Devi",
+                grandfather: "Lt. Sh. Jugal Kishor Nagpal",
               },
               null,
               {
                 r: "The Bride",
                 n: "Dr. Geetanshu Dhamija",
-                p: "Daughter of Smt. Chanchal Dhamija & Sh. Sunil Dhamija",
-                g: "Granddaughter of Smt. Dyavanti Dhamija & Lt. Sh. Ram Gopal Dhamija",
+                parentLabel: "Daughter of",
+                mother: "Smt. Chanchal Dhamija",
+                father: "Sh. Sunil Dhamija",
+                grandLabel: "Granddaughter of",
+                grandmother: "Smt. Dyavanti Dhamija",
+                grandfather: "Lt. Sh. Ram Gopal Dhamija",
               },
             ].map((c, i) =>
               c ? (
                 <div key={i} data-reveal>
-                  <Frame className="glass px-8 py-12 text-left">
+                  <Frame className="glass px-6 py-10 text-left sm:px-8 sm:py-12">
                     <p className="smallcaps text-gold/75">
                       {i === 0 ? "I" : "II"} — {c.r}
                     </p>
-                    <h4 className="mt-5 font-display text-4xl font-light text-gold-soft">{c.n}</h4>
-                    <p className="mt-3 font-display text-base italic text-gold/85">{c.p}</p>
+                    <h4 className="mt-5 font-display text-3xl font-light text-gold-soft sm:text-4xl">
+                      {c.n}
+                    </h4>
+                    <div className="mt-4 space-y-0.5 font-display text-[0.95rem] italic leading-snug text-gold/85 sm:text-base">
+                      <p className="smallcaps mb-1.5 !text-[0.55rem] not-italic text-gold/65">
+                        {c.parentLabel}
+                      </p>
+                      <p className="whitespace-nowrap">{c.mother}</p>
+                      <p className="whitespace-nowrap">&amp; {c.father}</p>
+                    </div>
                     <span className="mt-6 block h-[0.5px] w-10 bg-gold/60" />
-                    <p className="mt-6 text-sm leading-relaxed text-gold-soft/75">{c.g}</p>
+                    <div className="mt-5 space-y-0.5 text-[0.8rem] leading-relaxed text-gold-soft/75 sm:text-sm">
+                      <p className="smallcaps mb-1.5 !text-[0.55rem] text-gold/65">
+                        {c.grandLabel}
+                      </p>
+                      <p className="whitespace-nowrap">{c.grandmother}</p>
+                      <p className="whitespace-nowrap">&amp; {c.grandfather}</p>
+                    </div>
                   </Frame>
                 </div>
               ) : (
@@ -771,14 +972,14 @@ function Invite() {
         </div>
         <div className="relative mt-16 h-72 sm:h-[26rem]">
           <img
-            src={hero}
-            alt="Sacred Lord Ganesha backdrop in golden light"
+            src={mandapImg}
+            alt="Candlelit Rajasthani wedding mandap courtyard at twilight"
             width={1536}
             height={1024}
             loading="lazy"
             data-parallax="6"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
-            style={{ filter: "saturate(.65) brightness(.6) sepia(.2)" }}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            style={{ filter: "saturate(.75) brightness(.65) sepia(.12)" }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         </div>
@@ -866,7 +1067,7 @@ function Invite() {
       {/* ---------- RSVP & Family Details ---------- */}
       <section className="grain relative overflow-hidden text-center">
         <img
-          src={hero}
+          src={receptionImg}
           alt=""
           aria-hidden
           width={1536}
@@ -874,7 +1075,7 @@ function Invite() {
           loading="lazy"
           data-parallax="8"
           className="absolute inset-0 h-full w-full scale-110 object-cover"
-          style={{ filter: "saturate(.65) brightness(.55) sepia(.2)" }}
+          style={{ filter: "saturate(.7) brightness(.45) sepia(.18)" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-background/80" />
         <div className="absolute inset-0 vignette" />
@@ -900,9 +1101,10 @@ function Invite() {
           <div data-reveal className="mt-10 w-full">
             <Frame className="glass px-6 py-8 text-center sm:px-10">
               <p className="smallcaps !text-[0.6rem] text-gold/80">Invitation From</p>
-              <p className="mt-2 font-display text-xl italic text-gold-soft">
-                Smt. Supriya Nagpal &amp; Lt. Sh. Ashwani Kumar Nagpal
-              </p>
+              <div className="mt-2 space-y-0.5 font-display text-xl italic text-gold-soft">
+                <p className="whitespace-nowrap">Smt. Supriya Nagpal</p>
+                <p className="whitespace-nowrap">&amp; Lt. Sh. Ashwani Kumar Nagpal</p>
+              </div>
               <p className="mt-3 text-sm text-gold-soft/75">
                 502, Tower 8, Unitech Cascades, Sector Pi I, Greater Noida
               </p>
