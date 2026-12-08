@@ -1141,7 +1141,7 @@ function Invite() {
                 <p>
                   Smt. Supriya Nagpal :{" "}
                   <a href="tel:+919891659177" className="text-gold hover:underline">
-                    9891659177
+                    98916 59177
                   </a>
                 </p>
                 <p>
